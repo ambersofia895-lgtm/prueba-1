@@ -1,0 +1,339 @@
+/* Fuente de Minecraft */
+@font-face {
+    font-family: 'Minecraftia';
+    src: url('minecraft_font.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    overflow: hidden; /* Oculta el scroll */
+    font-family: 'Minecraftia', sans-serif;
+    color: #fff;
+    text-align: center;
+    background-color: #000;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- ESTILOS PANTALLA DE CARGA --- */
+#loading-screen {
+    background-image: url('bg_minecraft.jpg'); /* Tu imagen de fondo de Minecraft */
+    background-size: cover;
+    background-position: center;
+    image-rendering: pixelated; /* Para que la imagen se vea pixelada */
+    flex-direction: column;
+}
+
+.minecraft-logo {
+    font-family: 'Minecraftia', sans-serif;
+    font-size: 8vw; /* Tamaño responsivo */
+    color: #fff;
+    text-shadow: 
+        4px 4px 0px #333,
+        -4px -4px 0px #333,
+        4px -4px 0px #333,
+        -4px 4px 0px #333; /* Efecto de texto pixelado */
+    margin-bottom: 50px;
+    letter-spacing: 0.2em;
+}
+
+.loading-box {
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 3px solid #666;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    width: 70%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+.loading-text {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.loading-text-sub {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #aaa;
+}
+
+.progress-bar-container {
+    background-color: #333;
+    border: 2px solid #555;
+    height: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #55ff55; /* Verde clásico de Minecraft */
+    transition: width 0.1s linear;
+}
+
+/* --- ESTILOS PANTALLA DEL LIBRO --- */
+#book-screen {
+    background-image: url('bg_minecraft_2.jpg'); /* Otro fondo para el mundo abierto */
+    background-size: cover;
+    background-position: center;
+    image-rendering: pixelated;
+    flex-direction: column; /* Para la barra de inventario */
+}
+
+.book-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px; /* Espacio para la barra de inventario */
+    perspective: 1000px; /* Para efecto 3D si se desea */
+}
+
+.book {
+    width: 800px; /* Ancho del libro */
+    height: 550px; /* Alto del libro */
+    background-image: url('book_open.png'); /* Imagen de tu libro abierto de Minecraft */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    display: flex;
+    padding: 50px 100px; /* Ajusta el padding para el contenido dentro del libro */
+    box-sizing: border-box;
+}
+
+.book-tooltip {
+    position: absolute;
+    top: -40px; /* Ajusta posición */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4a0f8b; /* Color morado de tooltip */
+    border: 2px solid #2e0854;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Para scroll si el contenido es largo */
+    color: #333; /* Color del texto dentro del libro, como papel */
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo de la página */
+    border: 1px solid #ccc; /* Borde sutil para simular la página */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-page {
+    border-right: none;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.right-page {
+    border-left: none;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.page-header {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #000;
+}
+
+.page-content {
+    text-align: left;
+    line-height: 1.4;
+    font-size: 0.9em;
+}
+
+.page-content img {
+    max-width: 90%;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+    border: 3px solid #555; /* Borde tipo Minecraft para fotos */
+    image-rendering: pixelated;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.arrow:hover {
+    opacity: 1;
+}
+
+.arrow img {
+    width: 48px; /* Tamaño de las flechas */
+    height: 48px;
+    image-rendering: pixelated;
+}
+
+.left-arrow { left: 20px; }
+.right-arrow { right: 20px; }
+
+.minecraft-btn {
+    background-color: #6a6a6a;
+    border: 2px solid #3a3a3a;
+    color: #fff;
+    padding: 10px 20px;
+    font-family: 'Minecraftia', sans-serif;
+    font-size: 1.2em;
+    cursor: pointer;
+    text-shadow: 2px 2px 0px #000;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+    transition: background-color 0.1s, transform 0.1s;
+    position: absolute; /* Para el botón CLOSE CYCLE */
+    bottom: 30px; /* Ajusta la posición en el libro */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.minecraft-btn:hover {
+    background-color: #8a8a8a;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.inventory-bar {
+    display: flex;
+    background-color: #555;
+    border: 3px solid #333;
+    padding: 5px;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 20px;
+    width: 80%;
+    max-width: 600px;
+}
+
+.inventory-slot {
+    width: 50px;
+    height: 50px;
+    background-color: #888;
+    border: 2px solid #333;
+    margin: 0 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    image-rendering: pixelated;
+}
+.inventory-slot img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+
+/* --- ESTILOS PANTALLA GAME OVER --- */
+#game-over-screen {
+    background-image: url('game_over_bg.jpg'); /* Tu imagen de fondo de Game Over */
+    background-size: cover;
+    background-position: center;
+    image-rendering: pixelated;
+    flex-direction: column;
+}
+
+.game-over-content {
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 3px solid #666;
+    padding: 30px 50px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    max-width: 80%;
+}
+
+.game-over-title {
+    font-size: 5em;
+    color: #f00; /* Rojo vibrante de Game Over */
+    margin-bottom: 20px;
+    text-shadow: 5px 5px 0px #800;
+}
+
+.game-over-score,
+.game-over-reason,
+.game-over-achievement,
+.game-over-recuperation,
+.game-over-footer {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #eee;
+}
+
+.achievement-icon {
+    font-size: 1.5em;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+#respawn-btn {
+    margin-top: 30px;
+    font-size: 1.5em;
+    padding: 15px 30px;
+    position: static; /* Para que no se posicione absoluto */
+    transform: none;
+}
+
+.game-over-footer {
+    font-size: 0.9em;
+    margin-top: 20px;
+    color: #aaa;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .minecraft-logo { font-size: 12vw; }
+    .loading-box, .game-over-content { width: 90%; padding: 15px 25px; }
+    .book { width: 95%; height: 70vh; padding: 20px 10px; }
+    .page { padding: 10px; font-size: 0.8em; }
+    .book-tooltip { font-size: 0.9em; top: -30px; }
+    .arrow img { width: 32px; height: 32px; }
+    .left-arrow { left: 5px; }
+    .right-arrow { right: 5px; }
+    .minecraft-btn { font-size: 1em; padding: 8px 15px; bottom: 10px; }
+    .game-over-title { font-size: 3em; }
+    .game-over-score, .game-over-reason, .game-over-achievement, .game-over-recuperation, .game-over-footer { font-size: 1em; }
+    #respawn-btn { font-size: 1.2em; padding: 10px 20px; }
+    .inventory-bar { width: 95%; }
+    .inventory-slot { width: 40px; height: 40px; }
+}
+
+

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Mundo: Un Viaje a Blanco</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preload" href="minecraft_font.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+</head>
+<body>
+
+    <div id="loading-screen" class="screen active">
+        <div class="minecraft-logo">MINECRAFT</div>
+        <div class="loading-box">
+            <div class="loading-text">Generating World</div>
+            <div class="loading-text-sub">Building terrain</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+        </div>
+
+    <div id="book-screen" class="screen">
+        <div class="book-container">
+            <div class="book">
+                <div class="book-tooltip">OBJETIVOS por Sol Solecito Original</div>
+
+                <div class="page left-page">
+                    <div class="page-header">Página <span id="current-page-left">1</span> de <span id="total-pages">X</span></div>
+                    <div class="page-content" id="page-content-left">
+                        <p>Día 1: Generando mundo...</p>
+                        <p>Aquí es donde todo empezó, con un par de skins y un chat que crearon un universo.</p>
+                    </div>
+                </div>
+                <div class="page right-page">
+                    <div class="page-header">Página <span id="current-page-right">2</span> de <span id="total-pages">X</span></div>
+                    <div class="page-content" id="page-content-right">
+                        <p>Error 404: Conexión Perdida.</p>
+                        <p>No se encontraron los valores ni el respeto que buscaba. Servidor no compatible.</p>
+                        <img src="your_photo_1.jpg" alt="Recuerdo" class="page-image">
+                    </div>
+                </div>
+
+                <button class="arrow left-arrow" id="prev-page-btn"><img src="arrow_left.png" alt="Anterior"></button>
+                <button class="arrow right-arrow" id="next-page-btn"><img src="arrow_right.png" alt="Siguiente"></button>
+                
+                <button id="close-cycle-btn" class="minecraft-btn">CLOSE CYCLE</button>
+            </div>
+        </div>
+        <div class="inventory-bar">
+            <div class="inventory-slot"><img src="item_frame.png" alt="Item Slot"></div>
+            <div class="inventory-slot"><img src="item_frame.png" alt="Item Slot"></div>
+            </div>
+    </div>
+
+    <div id="game-over-screen" class="screen">
+        <div class="game-over-content">
+            <div class="game-over-title">GAME OVER</div>
+            <div class="game-over-score">Score: <span id="final-score">730</span> días</div>
+            <div class="game-over-reason">Reason: Inmadurez & Falta de Valor</div>
+            <div class="game-over-achievement">
+                <span class="achievement-icon">🏆</span> Achievement Unlocked: Conociste Amor Genuino
+            </div>
+            <div class="game-over-recuperation">Recuperación: Soledad & Arrepentimiento</div>
+            <button id="respawn-btn" class="minecraft-btn">[Respawn in a new life]</button>
+            <div class="game-over-footer">_Servidor no compatiblen. Este mundo deja de existir para ti.</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
